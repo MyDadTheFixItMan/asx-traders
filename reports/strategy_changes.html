@@ -9,6 +9,61 @@ recording trades that couldn&#x27;t really happen, and are recorded here too.
 
 To undo a change, restore the setting named in its entry in `config.json`.
 
+## 2026-12-21 (second change, user&#x27;s request): Candle filter switched off
+
+- **Setting:** `strategy.skip_bearish_candle: false` (was true; previous file in
+  `data/config_backups/config_2026-12-21b.json`). Stocks are no longer skipped on
+  a bearish engulfing day. Live from the next run.
+- **Why:** the user asked to change the candle filter after the rebuilt backtest
+  page showed the rules doing better without it (+88.4% against +75.6% on one
+  start date). It was one of the four book rules the user switched on on 8 Nov,
+  so the decision is the user&#x27;s. It is a second change on the same day as the ROE
+  change because the user asked for it directly.
+- **Evaluation** (3 years, four start dates, week-52 prices, with ROE 6% already
+  in place; `reports/evaluations/2026-12-21 Without candle filter week 52.md`):
+  median +65.8% against +63.0%, worst start +39.4% against +37.4%, median worst
+  drop −15.4% against −14.7%, 168 trades against 184. Passed.
+- **Mixed history:** on 6 Dec (week-50 prices) the same test failed clearly:
+  +34.8% against +48.2%, worst start −0.7% against +2.4%
+  (`reports/evaluations/2026-12-06 Review 8 Nov rules without candle filter.md`).
+  On 8 Nov it was slightly worse alone. Today&#x27;s gain is small (2.8 points) and
+  the drop slightly deeper, so it could be luck; it has no on/off neighbours.
+- **Undo:** set `skip_bearish_candle` back to true (or restore the backup file).
+
+## 2026-12-21: Quality filter&#x27;s ROE minimum lowered from 10% to 6%
+
+- **Setting:** `strategy.min_roe_pct: 6` (was 10; previous file in
+  `data/config_backups/config_2026-12-21.json`). The rest of the quality filter
+  is unchanged: the company must still be profitable in its latest year, with
+  debt no more than 1.5× equity and positive free cash flow. Live from the next run.
+- **Why:** earlier tests only made the ROE bar stricter (12.5/15/20%, all worse
+  on 28 Nov). The 4 Dec backtest page showed that dropping the quality filter
+  entirely raised returns but deepened drops, so looser cutoffs were tested.
+  Evidence for a profitability screen is moderate (Gallagher et al. 2014,
+  Australian J. Management 39(4), [IDEAS](https://ideas.repec.org/a/sae/ausman/v39y2014i4p615-643.html);
+  Asness, Frazzini &amp; Pedersen 2019), but no study supports any particular
+  cutoff; Dimensional finds ROE a weaker quality measure than operating
+  profitability ([Dimensional](https://www.dimensional.com/chmedia/318759/source/assessing-alternative-quality-metrics.pdf)).
+  This change rests on the tester, repeated on three weeks of prices, not on a
+  published cutoff.
+- **Evaluation** (3 years, four start dates, week-52 prices;
+  `reports/evaluations/2026-12-21 Minimum ROE 6 pct week 52.md`): median +63.0%
+  against +29.4%, worst start +37.4% against +19.9%, median worst drop −14.7%
+  against −18.9%, 184 trades against 146 (costs are included in the test).
+  ASX 200 with dividends +31.0%.
+  Neighbours the same day: 5% gave +53.1%, worst start +39.1%, drop −15.4%;
+  7.5% gave +41.5%, worst start +23.8%, drop −17.6%. All three passed, and both
+  neighbours beat the current rules on worst start and drop.
+- **Earlier weeks:** week 51 (14 Dec): 6% +55.0% vs +33.5%, worst start +51.7%
+  vs +5.8%; 5% passed but its drop was 0.1 points deeper (−17.7% vs −17.6%), so
+  it wasn&#x27;t adopted then; 7.5% passed. Week 50 (12 Dec): 5% passed (+65.5% vs
+  +52.8%); 7.5% had a higher median but a worse worst start; 0% was worse.
+- **Risks:** the gain comes from a fairly small group of companies with ROE
+  between 6% and 10%, and the rules trade a little more (about 13 more trades a
+  year in the test). If live results are clearly worse over 4+ weeks and a fresh
+  test fails, revert.
+- **Undo:** set `min_roe_pct` back to 10 (or restore the backup file).
+
 ## 2026-11-24: No new buys while the market is very volatile (above 18% a year)
 
 - **Setting:** `strategy.max_market_vol_pct: 18` (previous file in
