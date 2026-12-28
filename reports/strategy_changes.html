@@ -9,6 +9,36 @@ recording trades that couldn&#x27;t really happen, and are recorded here too.
 
 To undo a change, restore the setting named in its entry in `config.json`.
 
+## 2026-12-28: Skip companies whose debt rose by more than 10% of assets
+
+- **Setting:** `strategy.max_debt_issue_pct: 10` (was 0, off; previous file in
+  `data/config_backups/config_2026-12-28.json`). Skips buying, or adding to, a
+  company whose total debt rose by more than 10% of its average total assets in
+  its latest financial year (public only after the usual 90-day accounts lag;
+  banks, insurers and property trusts excluded; missing figures pass). Holdings
+  are not sold because of it. Uses accounts already stored, so it is live from
+  the next run (Tue 29 Dec).
+- **Why:** Bradshaw, Richardson &amp; Sloan, &quot;The relation between corporate
+  financing activities, analysts&#x27; forecasts and stock returns&quot; (J. Accounting &amp;
+  Economics 42, 2006; [IDEAS](https://ideas.repec.org/a/eee/jaecon/v42y2006i1-2p53-85.html)):
+  companies raising external finance, debt included, do worse afterwards. Strong
+  US evidence; others find it overlaps the accruals effect (Cohen &amp; Lys 2006). No
+  ASX study of the debt side found, so this rests mainly on the tester.
+- **Evaluation** (3 years, four start dates, week-53 prices;
+  `reports/evaluations/2026-12-28 Skip debt raised over 10 pct of assets week 53.md`):
+  median +52.5% against +39.4%, worst start +49.3% against +33.9%, median worst
+  drop −18.7% against −19.7%, 166 trades against 168. ASX 200 with dividends +32.2%.
+  Neighbours the same day: 7.5% gave +45.5%, worst start +37.2%, drop −19.4%;
+  12.5% gave +43.3%, worst start +35.1%, drop −19.4%. All three passed and both
+  neighbours beat the current rules on worst start and drop.
+- **Earlier week:** on 26 Dec (week-52 prices) 10% also passed (+78.5% vs +65.8%,
+  worst start +68.3% vs +39.4%) but its drop was deeper (−17.1% vs −15.4%) and
+  the 12.5% neighbour&#x27;s worst start fell 17 points, so it waited for a re-test.
+- **Risks:** it skips only a handful of buys over 3 years, so the size of the gain
+  depends on which few trades it removes. If live results are clearly worse over
+  4+ weeks and a fresh test fails, revert.
+- **Undo:** set `max_debt_issue_pct` back to 0 (or restore the backup file).
+
 ## 2026-12-21 (second change, user&#x27;s request): Candle filter switched off
 
 - **Setting:** `strategy.skip_bearish_candle: false` (was true; previous file in
