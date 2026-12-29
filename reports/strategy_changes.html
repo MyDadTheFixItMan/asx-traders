@@ -9,6 +9,32 @@ recording trades that couldn&#x27;t really happen, and are recorded here too.
 
 To undo a change, restore the setting named in its entry in `config.json`.
 
+## 2026-12-29: Quality filter&#x27;s ROE minimum raised from 6% to 7%
+
+- **Setting:** `strategy.min_roe_pct: 7` (was 6; previous file in
+  `data/config_backups/config_2026-12-29.json`). The rest of the quality filter
+  is unchanged. Holdings are not sold because of it. Live from the next run.
+- **Why:** on 28 Dec (week-53 prices, before the debt filter) a 7.5% minimum beat
+  6% on all three measures, so the setting was re-checked today with the debt
+  filter on. Evidence for a profitability screen is moderate (Gallagher et al.
+  2014, Australian J. Management 39(4),
+  [IDEAS](https://ideas.repec.org/a/sae/ausman/v39y2014i4p615-643.html); Asness,
+  Frazzini &amp; Pedersen 2019), but no study supports a particular cutoff; this
+  rests on the tester.
+- **Evaluation** (3 years, four start dates, week-53 prices, debt filter on;
+  `reports/evaluations/2026-12-29 Minimum ROE 7 pct with debt filter.md`):
+  median +76.2% against +52.5%, worst start +54.8% against +49.3%, median worst
+  drop −17.1% against −18.7%, 180 trades against 166. ASX 200 with dividends +32.2%.
+  Neighbours: 6% is the current rule; 7.5% gave +65.1%, worst start +63.3%, drop
+  −18.6% (passed, at least as good on worst start and drop). 8.5% failed (+47.5%,
+  worst start +37.2%, drop −19.0%), so 7% rather than 7.5% was chosen: both its
+  neighbours hold up.
+- **Caution:** the best ROE cutoff has moved week to week (6% won on 21 Dec, 7.5%
+  on 28 Dec); the gain comes from which handful of companies sit near the line.
+  The best start (+102.5%) is far above the others, so part of the median gain
+  may be luck. Prices were the same week as the 28 Dec tests.
+- **Undo:** set `min_roe_pct` back to 6 (or restore the backup file).
+
 ## 2026-12-28: Skip companies whose debt rose by more than 10% of assets
 
 - **Setting:** `strategy.max_debt_issue_pct: 10` (was 0, off; previous file in
